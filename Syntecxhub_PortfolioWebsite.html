@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meet Kadvane | Portfolio</title>
+  <style>
+    :root {
+      --bg-dark: #050816;
+      --bg-light: #0f172a;
+      --card: #020617;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.3);
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.75);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.25s ease;
+      --transition-med: 0.4s ease;
+      --max-width: 1080px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1e293b 0, #020617 55%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.86), transparent);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 15px;
+      background: radial-gradient(circle at 30% 0, #4ade80, #22c55e 50%, #16a34a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #022c22;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.45);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 0.94rem;
+    }
+
+    .logo-text span:last-child {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.4rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background var(--transition-fast),
+                  color var(--transition-fast),
+                  border-color var(--transition-fast),
+                  transform var(--transition-fast);
+    }
+
+    nav a:hover {
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.85);
+      border-color: rgba(148, 163, 184, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(15, 23, 42, 0.95));
+      color: #bbf7d0;
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(22, 163, 74, 0.35);
+    }
+
+    .nav-cta:hover {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.28), rgba(15, 23, 42, 1));
+    }
+
+    main {
+      margin-top: 1.2rem;
+    }
+
+    section {
+      padding: 2.8rem 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.85);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 1.7rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      margin-bottom: 0.45rem;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding-top: 2.4rem;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.2rem, 3vw, 2.7rem);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .hero-highlight {
+      background: radial-gradient(circle at top left, rgba(52, 211, 153, 0.22), transparent 55%);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.7rem;
+      margin-bottom: 0.6rem;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      font-size: 0.78rem;
+      color: #bbf7d0;
+    }
+
+    .hero-highlight-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      max-width: 34rem;
+      font-size: 0.98rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-metadata {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.82rem;
+    }
+
+    .meta-pill {
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      padding: 0.15rem 0.75rem;
+      color: #cbd5f5;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .meta-pill strong {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      padding: 0.55rem 1.3rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background var(--transition-med),
+                  border-color var(--transition-med),
+                  color var(--transition-med),
+                  transform var(--transition-med),
+                  box-shadow var(--transition-med);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #14b8a6);
+      color: #022c22;
+      box-shadow: 0 18px 40px rgba(34, 197, 94, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) translateX(1px);
+      box-shadow: 0 22px 50px rgba(34, 197, 94, 0.65);
+    }
+
+    .btn-ghost {
+      border-color: var(--border-subtle);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: rgba(148, 163, 184, 0.7);
+      transform: translateY(-2px);
+    }
+
+    .hero-sidecard {
+      position: relative;
+    }
+
+    .profile-card {
+      border-radius: 24px;
+      background: radial-gradient(circle at top, rgba(34, 197, 94, 0.12), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.33);
+      padding: 1.3rem 1.2rem;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .profile-photo {
+      border-radius: 18px;
+      height: 180px;
+      background: linear-gradient(135deg, #22c55e 0%, #22d3ee 30%, #4f46e5 70%, #0f172a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-photo::after {
+      content: "MEET KADVANE";
+      position: absolute;
+      inset: auto 1rem 1rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: rgba(15, 23, 42, 0.9);
+      text-transform: uppercase;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(226, 232, 240, 0.9);
+    }
+
+    .profile-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+    }
+
+    .profile-role {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .profile-loc {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .profile-tags span {
+      font-size: 0.74rem;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5f5;
+    }
+
+    .status-chip {
+      position: absolute;
+      right: 0.4rem;
+      top: 0.4rem;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      padding: 0.18rem 0.6rem;
+      font-size: 0.7rem;
+      color: #bbf7d0;
+      display: inline-flex;
+      gap: 0.3rem;
+      align-items: center;
+    }
+
+    .status-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+    }
+
+    /* About section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 2.2rem;
+      align-items: flex-start;
+    }
+
+    .about-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .about-text p + p {
+      margin-top: 0.9rem;
+    }
+
+    .about-meta {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .about-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+    }
+
+    .about-label {
+      color: #e5e7eb;
+      font-weight: 500;
+      min-width: 110px;
+    }
+
+    .about-pill {
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .about-card {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 1.3rem 1.2rem;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.75);
+      font-size: 0.85rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .about-card-title {
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 0.1rem;
+    }
+
+    .about-card-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      color: var(--text-muted);
+    }
+
+    .about-card-item span:last-child {
+      color: #cbd5f5;
+      font-weight: 500;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.2rem;
+      align-items: flex-start;
+    }
+
+    .skill-groups {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .skill-group-title {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.79rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.92);
+      color: #e5e7eb;
+      transition: transform var(--transition-fast),
+                  box-shadow var(--transition-fast),
+                  border-color var(--transition-fast),
+                  background var(--transition-fast);
+    }
+
+    .pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 25px rgba(15, 23, 42, 0.85);
+      border-color: rgba(34, 197, 94, 0.7);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .skills-highlight-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 1.2rem 1.2rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.85rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .skills-highlight-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .skills-highlight-label {
+      color: #cbd5f5;
+    }
+
+    .skills-highlight-value {
+      color: #bbf7d0;
+      font-weight: 500;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .project-card {
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 1));
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 1.1rem 1rem 1.1rem;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 0.65rem;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: transform var(--transition-med),
+                  box-shadow var(--transition-med),
+                  border-color var(--transition-med),
+                  background-position var(--transition-med);
+      background-image: radial-gradient(circle at top left, rgba(34, 197, 94, 0.15), transparent 55%);
+      background-position: 0 0;
+      background-size: 200% 200%;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 120% 0, rgba(56, 189, 248, 0.18), transparent 55%);
+      opacity: 0;
+      transition: opacity var(--transition-med);
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px) translateX(1px);
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.9);
+      border-color: rgba(34, 197, 94, 0.7);
+      background-position: 100% 0;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #a5b4fc;
+    }
+
+    .project-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .project-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .project-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      margin-top: 0.2rem;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .project-stack span,a {
+      border-radius: 999px;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #cbd5f5;
+      background: rgba(15, 23, 42, 0.9);
+      text-decoration: none;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 1.2rem 1.2rem 1.3rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.86rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .contact-row {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+    }
+
+    input,
+    textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.98);
+      color: #e5e7eb;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color var(--transition-fast),
+                  box-shadow var(--transition-fast),
+                  transform var(--transition-fast);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(34, 197, 94, 0.9);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+      transform: translateY(-1px);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .contact-info-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.17), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.86rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .contact-info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .contact-info-label {
+      color: #cbd5f5;
+    }
+
+    .contact-info-value a {
+      color: #bbf7d0;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(34, 197, 94, 0.6);
+      padding-bottom: 1px;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .contact-info-value a:hover {
+      color: #22c55e;
+      border-color: rgba(34, 197, 94, 0.95);
+    }
+
+    footer {
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      padding: 1.3rem 1.25rem 2rem;
+      color: #6b7280;
+      font-size: 0.78rem;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: #9ca3af;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #e5e7eb;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero,
+      .about-grid,
+      .skills-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 1.8rem;
+      }
+
+      .hero-sidecard {
+        order: -1;
+      }
+
+      header {
+        background: rgba(15, 23, 42, 0.96);
+      }
+
+      .nav {
+        padding-inline: 1rem;
+      }
+
+      nav ul {
+        gap: 0.7rem;
+        font-size: 0.8rem;
+      }
+
+      nav a {
+        padding-inline: 0.6rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: 1rem;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      section {
+        padding: 2.3rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-badge">MK</div>
+        <div class="logo-text">
+          <span>Meet Kadvane</span>
+          <span>Web Developer · Pune</span>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a class="nav-cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <!-- Hero -->
+    <section id="top">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="hero-highlight">
+            <span class="hero-highlight-dot"></span>
+            <span>Open to Web Developer & MERN opportunities</span>
+          </div>
+          <h1>Frontend‑focused Web Developer crafting clean, responsive experiences.</h1>
+          <p class="hero-subtitle">
+            Passionate Web Developer with a solid foundation in HTML, CSS, JavaScript, and React, focused on building responsive, user‑friendly web applications and learning modern full‑stack practices.
+          </p>
+          <div class="hero-metadata">
+            <span class="meta-pill"><strong>B.Sc. IT</strong> · Bhagwan Mahavir University</span>
+            <span class="meta-pill"><strong>M.Sc. IT</strong> · MIT ACS College (Ongoing)</span>
+            <span class="meta-pill">Based in Alandi, Pune</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View selected projects</a>
+            <a href="#contact" class="btn btn-ghost">Let’s build something</a>
+          </div>
+        </div>
+
+        <div class="hero-sidecard">
+          <div class="profile-card">
+            <div class="profile-photo">
+              <span class="status-chip">
+                <span class="status-chip-dot"></span>
+                Available for internships
+              </span>
+            </div>
+            <div class="profile-details">
+              <div class="profile-role">Frontend / React Developer</div>
+              <div class="profile-loc">Alandi, Pune · India</div>
+              <div class="profile-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>React</span>
+                <span>SQL · MongoDB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-header">
+        <div class="eyebrow">About</div>
+        <h2>A developer who loves building practical, real‑world projects.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I am a self‑driven Web Developer with experience building responsive UIs, reusable components, and simple backends using modern JavaScript and React ecosystems.[file:1]
+          </p>
+          <p>
+            I enjoy turning ideas into working interfaces, refining details like spacing and accessibility, and continuously improving through new tools, patterns, and best practices.[web:4]
+          </p>
+          <div class="about-meta">
+            <div class="about-row">
+              <span class="about-label">Strengths</span>
+              <span class="about-pill">Quick learner</span>
+              <span class="about-pill">Supportive team player</span>
+              <span class="about-pill">Leadership mindset</span>
+            </div>
+            <div class="about-row">
+              <span class="about-label">Soft skills</span>
+              <span class="about-pill">Active listening</span>
+              <span class="about-pill">Emotional intelligence</span>
+              <span class="about-pill">Collaboration</span>
+            </div>
+            <div class="about-row">
+              <span class="about-label">Interests</span>
+              <span class="about-pill">MERN stack</span>
+              <span class="about-pill">Problem solving</span>
+              <span class="about-pill">Full‑stack apps</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="about-card">
+          <div class="about-card-title">Education</div>
+          <div class="about-card-item">
+            <span>B.Sc. Information Technology</span>
+            <span>7.59 CGPA</span>
+          </div>
+          <div class="about-card-item">
+            <span>Bhagwan Mahavir University</span>
+            <span>2022 – 2025</span>
+          </div>
+          <div class="about-card-item">
+            <span>M.Sc. Information Technology</span>
+            <span>Ongoing</span>
+          </div>
+          <div class="about-card-item">
+            <span>MIT Arts, Commerce & Science College</span>
+            <span>2025 – 2027</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <div class="eyebrow">Skills</div>
+        <h2>Tech stack and tools I use day to day.</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-groups">
+          <div>
+            <div class="skill-group-title">Languages</div>
+            <div class="pill-row">
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+              <span class="pill">JavaScript</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Frameworks & UI</div>
+            <div class="pill-row">
+              <span class="pill">React.js</span>
+              <span class="pill">Bootstrap</span>
+              <span class="pill">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Databases</div>
+            <div class="pill-row">
+              <span class="pill">MySQL</span>
+              <span class="pill">PostgreSQL</span>
+              <span class="pill">MongoDB</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill-group-title">Tools & Productivity</div>
+            <div class="pill-row">
+              <span class="pill">Git</span>
+              <span class="pill">GitHub</span>
+              <span class="pill">VS Code</span>
+              <span class="pill">MS Word</span>
+              <span class="pill">MS Excel</span>
+              <span class="pill">PowerPoint</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="skills-highlight-card">
+          <div class="skills-highlight-row">
+            <span class="skills-highlight-label">Frontend focus</span>
+            <span class="skills-highlight-value">React · Tailwind · Modern UI</span>
+          </div>
+          <div class="skills-highlight-row">
+            <span class="skills-highlight-label">Backend & data</span>
+            <span class="skills-highlight-value">REST basics · SQL & NoSQL</span>
+          </div>
+          <div class="skills-highlight-row">
+            <span class="skills-highlight-label">Collaboration</span>
+            <span class="skills-highlight-value">Git workflow · Team‑oriented</span>
+          </div>
+          <p>
+            I aim to write clean, readable code and keep the UX simple, accessible, and fast on both mobile and desktop.[web:10]
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <div class="eyebrow">Projects</div>
+        <h2>Selected work that reflects how I build.</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-tag">College project · React</div>
+          <h3 class="project-title">CareScript – Doctor Appointment Booking</h3>
+          <p class="project-meta">A full appointment booking experience with authentication, schedule management, and real‑time doctor availability.[file:1]</p>
+          <p class="project-desc">
+            Built a responsive React application where patients can browse doctors, book and manage appointments, and view availability in real time. Focused on clean layout, clear flows, and error handling.
+          </p>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span>React.js</span>
+              <span>JavaScript</span>
+              <span>Responsive UI</span>
+            </div>
+            <a href="https://github.com/MeetKadvane/CareScript.git"  target="_blank">View Code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-tag">Learning project · React</div>
+          <h3 class="project-title">TextUtils – Text Manipulation Tool</h3>
+          <p class="project-meta">Utility web app for transforming text with instant feedback and dark mode.[file:1]</p>
+          <p class="project-desc">
+            Implemented features such as uppercase / lowercase conversion, word and character counts, whitespace cleanup, and copy‑to‑clipboard, packaged in a minimal, responsive React interface.
+          </p>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span>React.js</span>
+              <span>JavaScript</span>
+              <span>UI state</span>
+            </div>
+            <a href="https://github.com/MeetKadvane/TextUtils.git"  target="_blank">View Code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-tag">Learning project · React</div>
+          <h3 class="project-title">NewsApp – Live News Dashboard</h3>
+          <p class="project-meta">Real‑time news browser with category filters and article details.[file:1]</p>
+          <p class="project-desc">
+            Created a news reader that fetches live articles, grouping them into categories like sports, technology, business, and entertainment with metadata such as author, source, and date.
+          </p>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span>React.js</span>
+              <span>REST API</span>
+              <span>Responsive layout</span>
+            </div>
+            <a href="https://github.com/MeetKadvane/NewsApp.git"  target="_blank">View Code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-tag">HTML · CSS · JS</div>
+          <h3 class="project-title">Login & Sports Academy Registration Forms</h3>
+          <p class="project-meta">Modern forms with real‑time validation and responsive design.[file:1]</p>
+          <p class="project-desc">
+            Designed and built a login page and a sports academy registration form featuring live validation, error messages, and clean layouts that adapt across different device sizes.
+          </p>
+          <div class="project-footer">
+            <div class="project-stack">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <div class="eyebrow">Contact</div>
+        <h2>Let’s talk about your next idea or opportunity.</h2>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-card">
+          <div class="contact-row">
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name" placeholder="Your name" />
+          </div>
+          <div class="contact-row">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" placeholder="you@example.com" />
+          </div>
+          <div class="contact-row">
+            <label for="message">Project details</label>
+            <textarea id="message" name="message" placeholder="Tell me a bit about what you’d like to build."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+
+        <aside class="contact-info-card">
+          <div class="contact-info-row">
+            <span class="contact-info-label">Email</span>
+            <span class="contact-info-value">
+              <a href="mailto:kadvanemeet@gmail.com">kadvanemeet@gmail.com</a>
+            </span>
+          </div>
+          <div class="contact-info-row">
+            <span class="contact-info-label">Phone</span>
+            <span class="contact-info-value">
+              <a href="tel:+918488038883">+91 84880 38883</a>
+            </span>
+          </div>
+          <div class="contact-info-row">
+            <span class="contact-info-label">Location</span>
+            <span class="contact-info-value">Alandi, Pune · India</span>
+          </div>
+          <div class="contact-info-row">
+            <span class="contact-info-label">LinkedIn</span>
+            <span class="contact-info-value">
+              <a href="https://www.linkedin.com/in/meet-kadvane-962219252" target="_blank" rel="noreferrer">
+                linkedin.com/in/meet-kadvane-962219252
+              </a>
+            </span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Meet Kadvane. All rights reserved.</span>
+    <span>Built with semantic HTML & modern CSS.</span>
+  </footer>
+
+  <script>
+    // Only for dynamic year text, no layout/interaction logic
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
